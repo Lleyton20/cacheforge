@@ -1,9 +1,8 @@
 build/
 *.o
 *.a
-cacheforge
-cacheforge-bench
-cacheforge-tests
+/cacheforge
+/cacheforge-bench
+/cacheforge-tests
 *.snapshot
 *.snap
-.cacheforge*
