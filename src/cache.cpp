@@ -25,6 +25,9 @@ Cache::Cache(std::size_t capacity, std::size_t num_shards)
     // requested capacity when capacity < num_shards.
     shards_[i].capacity = std::max<std::size_t>(1, base + (i < rem ? 1 : 0));
     capacity_ += shards_[i].capacity;
+    // Pre-size the index so steady-state inserts don't rehash.
+    shards_[i].index.reserve(shards_[i].capacity);
+    shards_[i].index.max_load_factor(0.7);
   }
 }
 
